@@ -1,0 +1,6 @@
+aws amplifygen3 db lint --env production (2026-12-27). The two findings are the practice tables of accident 1, open on purpose; visitors have SELECT only.
+
+Warning: plpgsql_check extension not installed; skipping plpgsql function checks (catalog and security checks still run)
+schema  object         line  level    lint                    message                                                                                                                                                                                      
+public  diary_rls_off        error    rls_disabled_in_public  row level security is disabled and authenticated can access the table, so every row is readable/writable through the Data API; run ALTER TABLE public.diary_rls_off ENABLE ROW LEVEL SECURITY
+public  diary_start          warning  rls_enabled_no_policy   row level security is enabled with no policy, so authenticated can reach the table but see no rows and cannot write any; add a policy with CREATE POLICY ... ON public.diary_start           

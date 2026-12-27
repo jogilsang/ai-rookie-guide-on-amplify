@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For team leads - AI Rookie Guide</title>
+<meta name="description" content="Use AI Rookie Guide as the first training before a junior works with an AI assistant: what it teaches, how to check it and what to discuss.">
+<meta property="og:title" content="For team leads - AI Rookie Guide">
+<meta property="og:description" content="Use AI Rookie Guide as the first training before a junior works with an AI assistant: what it teaches, how to check it and what to discuss.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23165c4a'/><path d='M8 22L16 8l8 14z' fill='none' stroke='white' stroke-width='3'/></svg>">
+</head>
+<body class="wait">
+<header class="top">
+  <p class="brand"><a href="./">AI Rookie Guide</a></p>
+  <div class="tools"><button type="button" id="menubtn" popovertarget="menu" data-ko="목차">Contents</button>
+  <button type="button" id="lang" lang="ko">한국어</button></div>
+</header>
+<nav id="menu" popover aria-label="Contents"></nav>
+<nav class="course" aria-label="Course">
+  <a href="./" data-ko="사고와 점검">Accidents and checks</a>
+  <a href="agent.html" data-ko="AI와 일하기">Working with AI</a>
+  <a href="review.html" data-ko="PR 리뷰">Review a PR</a>
+  <a href="record.html" data-ko="연습 기록">Practice record</a>
+  <a href="lead.html" aria-current="page" data-ko="팀장용">For team leads</a>
+</nav>
+<main>
+  <section class="hero">
+    <h1 data-ko="신입이 AI와 일을 시작하기 전에">Before a junior starts working with AI</h1>
+    <p data-ko="AI를 쓰면 금방 배포까지 할 수 있게 됩니다. 그래서 사고를 내기 전에 사고를 한 번 겪어 보는 편이 낫습니다. 과정은 모두 브라우저에서 하며 설치도 가입 화면도 없습니다. 맨 아래의 저장소 시험 도구만 선택 사항입니다.">With an assistant, a junior can reach a deployment very quickly. Better that they meet the accidents in practice first. The course runs in the browser, with nothing to install and no sign-up form. Only the repository tool at the bottom is optional.</p>
+  </section>
+  <section class="mission">
+    <h2 data-ko="마치면 할 수 있는 것">What they can do afterwards</h2>
+    <ul>
+      <li data-ko="접근 규칙을 다른 사용자로 시험하고, 새는 규칙을 알아본다">Test an access rule as another user and recognise a leaking one</li>
+      <li data-ko="되돌리기가 무엇을 되돌리고 무엇을 남기는지 설명한다">Say what a rollback brings back and what it leaves</li>
+      <li data-ko="AI가 제안한 삭제, 테스트 수정, 새 의존성 앞에서 멈춘다">Stop at a suggested delete, a changed test or a new dependency</li>
+      <li data-ko="AI가 만든 변경에서 내보내면 안 되는 줄을 골라낸다">Pick out the lines of an assistant's change that must not ship</li>
+    </ul>
+  </section>
+  <section class="mission">
+    <h2 data-ko="과제로 내는 순서">How to assign it</h2>
+    <ol>
+      <li><a href="./#m1" data-ko="배포 사고 5가지를 직접 겪기">Cause and fix the five deploy accidents</a></li>
+      <li><a href="agent.html" data-ko="AI와 일하기 상황 12개">Twelve situations with an AI agent</a></li>
+      <li><a href="./#deeper" data-ko="배포 전에 알아둘 것 10가지">Ten checks before shipping</a></li>
+      <li><a href="review.html" data-ko="AI가 만든 PR 리뷰 (마지막 과제)">Review an assistant's pull request (the final task)</a></li>
+      <li><a href="record.html" data-ko="연습 기록을 인쇄해 가져오기">Print the practice record and bring it along</a></li>
+    </ol>
+    <p class="small" data-ko="기록은 본인 브라우저에서 만든 것이라 위조를 막지 않습니다. 평가가 아니라 대화를 시작하는 용도로 쓰세요.">The record is made in the learner's own browser and is not tamper-proof. Use it to start a conversation, not to grade.</p>
+  </section>
+  <section class="mission">
+    <h2 data-ko="과제를 내기 전에 알아둘 것">Before you assign it</h2>
+    <p data-ko="배포 사고를 열면 이 연습장의 백엔드에 임시 계정이 하나 만들어집니다. 주소와 비밀번호는 무작위이고 실제 개인정보는 들어가지 않습니다. 하루가 지난 연습 줄은 다음에 누군가 사고를 열 때 지워집니다(예약 삭제는 없습니다). 임시 계정은 남습니다.">Opening a deploy accident creates one throwaway account on this practice backend, with a random address and password and no real personal data. Practice rows older than a day are removed the next time someone opens an accident (there is no scheduled job). The throwaway accounts stay.</p>
+    <p data-ko="무료 플랜에서 돌아가므로 오래 쓰지 않으면 잠시 멈출 수 있습니다. 화면에 '연습 DB가 응답하지 않았습니다'가 보이면 잠시 뒤 다시 시도하세요.">It runs on a free plan, which can pause when unused. If a screen says the practice database did not answer, try again shortly.</p>
+  </section>
+  <section class="mission">
+    <h2 data-ko="같이 이야기할 질문">Questions for the follow-up talk</h2>
+    <ul>
+      <li data-ko="우리 서비스에서 '로그인만 하면 다 보이는' 곳이 있을까? 어떻게 확인할까?">Is there a place in our service where signing in is enough to see everything? How would we check?</li>
+      <li data-ko="에이전트가 사람 확인 없이 실행하면 안 되는 명령은 우리에게 무엇인가?">Which of our commands must an agent never run without a person reading them?</li>
+      <li data-ko="프롬프트에 넣으면 안 되는 우리 데이터는 무엇인가?">Which of our data must never go into a prompt?</li>
+      <li data-ko="되돌릴 수 없는 변경은 누가 확인하나?">Who checks a change that cannot be undone?</li>
+    </ul>
+  </section>
+  <section class="mission">
+    <h2 data-ko="우리 저장소에도 같은 시험">Run the same test on your own repository</h2>
+    <p data-ko="Amplify Gen 3 앱이라면, 접근 규칙을 두 번째 사용자로 시험하는 도구를 그대로 쓸 수 있습니다. Docker와 AWS CLI가 필요합니다.">If your app is an Amplify Gen 3 app, the tool that tests access rules with a second user runs on it as is. It needs Docker and the AWS CLI.</p>
+    <p class="small" data-ko="이 명령은 저장소가 공개되어 있어야 동작합니다. 실행하기 전에 코드를 먼저 읽으세요(과정의 '편리한 라이브러리' 상황과 같은 이유입니다).">This command needs the repository to be public. Read the code before you run it, for the same reason as the handy-library situation in the course.</p>
+    <pre>npx --yes github:jogilsang/ai-rookie-guide-on-amplify</pre>
+  </section>
+</main>
+<script type="module" src="/src/lead.ts"></script>
+</body>
+</html>

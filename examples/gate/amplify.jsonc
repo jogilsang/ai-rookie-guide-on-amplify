@@ -1,0 +1,1 @@
+{ "name": "road-test-gate", "deploy": { "install": "true", "build": "true", "output_directory": "public" }, "backend": { "auth": { "appName": "Road Test gate", "emailAndPassword": { "enabled": true } } } }

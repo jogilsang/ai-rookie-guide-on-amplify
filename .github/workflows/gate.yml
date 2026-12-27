@@ -1,0 +1,33 @@
+# The two-user gate on every push: a local Amplify Gen 3 backend, no AWS credentials.
+name: gate
+on:
+  push: { paths: ['tools/**', 'examples/**', 'bench/**', 'scripts/**', 'school/migrations/**', '.github/workflows/gate.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: AWS CLI with the amplifygen3 commands
+        run: |
+          curl -fsS https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o /tmp/awscli.zip
+          unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install --update && aws --version
+      - run: npm test
+      - name: A lint-clean migration is blocked, the fix passes
+        run: ./scripts/gate_demo.sh
+      - name: Lint and gate on the labelled cases
+        run: |
+          node scripts/bench.mjs | tee bench.txt
+          grep -q '^gate: caught 18/18 leaky cases, false alarms 1/14' bench.txt
+      - name: Old and new clients both write through the column rename
+        run: ./scripts/expand_probe.sh
+      - name: The one-line install works from a packed copy
+        run: |
+          npm pack --silent
+          dir=$(mktemp -d) && cd "$dir" && npm init -y >/dev/null && npm install --silent "$GITHUB_WORKSPACE"/road-test-*.tgz
+          npx road-test-gate --help | grep -q 'road-test-gate'

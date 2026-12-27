@@ -1,0 +1,12 @@
+node scripts/pitfall_probe.mjs - throwaway local backend, 2026-12-27, no AWS account involved
+
+[lint] error security_definer_view public.notes_open: authenticated can query this view, and it runs with its owner's rights, bypassing the row level security of the tables it reads; recreate it WITH (security_invoker = true)
+[signup] emailVerified = false | insert right after sign-up: ok
+[view] user B reads table notes: 0 row(s)
+[view] user B reads view security_invoker=false: 1 row(s)
+[view] user B reads view security_invoker=true: 0 row(s)
+[dbquery] local db query "select count(*) from notes" -> [{"count": "1"}]
+[key] publishable key as apikey header -> 401 {"code":"42501","details":null,"hint":"The current role has no SELECT privilege on public.\"notes\". If this role should
+[key] publishable key as Authorization: Bearer -> 401 {"code":"invalid_credential","message":"No apikey was sent. Send this backend's publishable key in the apikey header (on
+[migration] apply after editing an applied file -> exit 255
+{"ok": false, "error": {"kind": "checksum_mismatch", "message": "Migration '20261227000000_notes.sql' was modified after being applied", "resolution": "Local: 1a3a540a4e0c  Remote: 5972af8f61e7. Create a new migration instead of editing an applied one."}}

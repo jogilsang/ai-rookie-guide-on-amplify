@@ -1,0 +1,10 @@
+{
+  "name": "ai-rookie-guide",
+  "deploy": { "install": "true", "build": "true", "output_directory": "dist" },
+  "backend": {
+    "auth": {
+      "appName": "AI Rookie Guide",
+      "emailAndPassword": { "enabled": true }
+    }
+  }
+}

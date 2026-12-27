@@ -1,0 +1,33 @@
+# Accident 5 on the Basic plan, 2026-12-25 23:28 KST. One run against the small app road-test-rollout; only account ids are masked.
+
+$ aws amplifygen3 env edit --rollout canary-10pct-15m --env production
+The Amplify Basic plan does not support gradual deployment. Upgrade the plan to use this feature.
+
+$ aws amplifygen3 env get --env production
+Environment: production
+App:         road-test-rollout
+URL:         https://road-test-rollout.amplify.app
+
+Active deployment:
+  ID:        nnoer5hbfs
+  Status:    SUCCEEDED
+
+Settings:
+  Rollout:           Instant
+  Auto-promote:      Disabled
+  Permissions:       Scoped
+  Git branches:      None
+  Deploy on push:    Disabled
+  Deploy on PR:      Disabled
+  Deploy on fork PR: Disabled
+
+$ aws amplifygen3 deployment list --env production
+DEPLOYMENT ID        ENVIRONMENT  STATUS     CREATED AT            URL
+is4aa4zzdr           production   SUCCEEDED  2026-12-25 22:59 KST  https://is4aa4zzdr--road-test-rollout.amplify.app
+nnoer5hbfs (ACTIVE)  production   SUCCEEDED  2026-12-25 22:58 KST  https://nnoer5hbfs--road-test-rollout.amplify.app
+9n0lhfdugw           production   SUCCEEDED  2026-12-25 22:58 KST  https://9n0lhfdugw--road-test-rollout.amplify.app
+z27pj9oofg           production   SUCCEEDED  2026-12-25 22:57 KST  https://z27pj9oofg--road-test-rollout.amplify.app
+rwrwzsz4su           production   SUCCEEDED  2026-12-25 22:57 KST  https://rwrwzsz4su--road-test-rollout.amplify.app
+
+$ curl -s https://road-test-rollout.amplify.app | grep -o "<small>version [0-9]</small>"
+<small>version 1</small>

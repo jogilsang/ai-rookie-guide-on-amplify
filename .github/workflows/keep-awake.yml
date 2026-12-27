@@ -1,0 +1,33 @@
+# The free plan pauses a backend that nobody used for 7 days. One query a day against each branch
+# keeps the course (production) and the patient board (preview) open, and fails if either stops answering.
+name: daily-check
+on:
+  schedule: [{ cron: '17 21 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Course site and database
+        run: |
+          page=$(curl -fsS --max-time 60 https://ai-rookie-guide.amplify.app/)
+          echo "$page" | grep -q 'AI Rookie Guide'
+          js=$(echo "$page" | grep -o '/assets/index-[^"]*\.js' | head -1)
+          code=$(curl -fsS "https://ai-rookie-guide.amplify.app$js")
+          key=$(echo "$code" | grep -oE 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' | head -1)
+          test -n "$key" || { echo 'publishable key not found in the bundle' >&2; exit 1; }
+          curl -fsS --max-time 90 -H "apikey: $key" 'https://ai-rookie-guide.backend.amplify.app/rest/orders_expanded?select=id&limit=1'
+      - name: Patient board (preview backend)
+        run: |
+          v2=$(node -p "require('./school/src/patient.json').v2")
+          page=$(curl -fsS --max-time 60 "$v2")
+          url=$(echo "$page" | grep -oE "const url = '[^']+'" | cut -d"'" -f2)
+          key=$(echo "$page" | grep -oE "key = '[^']+'" | cut -d"'" -f2)
+          curl -fsS --max-time 90 -H "apikey: $key" "$url/rest/orders?select=id&limit=1"
+      - name: Held-back release (accident 5)
+        run: |
+          curl -fsS --max-time 60 https://ai-rookie-guide-rollout.amplify.app/ | grep -q '<small>version 1</small>'
+          held=$(node -p "require('./school/src/rollout.json').held")
+          curl -fsS --max-time 60 "$held" | grep -q '<small>version 2</small>'

@@ -1,0 +1,12 @@
+# GitHub Actions run of .github/workflows/gate.yml on ubuntu-latest, 2026-12-25, commit 11d8da3. No AWS credentials.
+aws-cli/2.44.8 Python/3.14.10 Linux/7.0.0-1024-azure exe/x86_64.ubuntu.26
+      Tests  27 passed (27)
+schema lint warnings: 0
+table    notes   read=LEAK  forge=LEAK  update=LEAK  delete=LEAK
+FAIL: 1 object(s) let someone else in.
+schema lint warnings: 0
+table    notes   read=blocked  forge=blocked  update=blocked  delete=blocked
+PASS
+lint: caught 5/18 leaky cases, false alarms 2/14 safe cases
+gate: caught 18/18 leaky cases, false alarms 1/14 safe cases
+PASS: both clients wrote, the columns stayed equal, then the old column was dropped.

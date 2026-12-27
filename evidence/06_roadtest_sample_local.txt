@@ -1,0 +1,7 @@
+[roadtest] check open_notes
+LEAK     open_notes  user B can read the row user A just wrote
+[roadtest] check own_notes
+PRIVATE  own_notes  user B cannot read user A's row
+
+Test users to delete: roadtest-x@example.com roadtest-x@example.com
+  aws amplifygen3 backend user delete --env preview --email <email> --yes

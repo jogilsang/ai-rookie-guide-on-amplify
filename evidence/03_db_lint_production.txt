@@ -1,0 +1,19 @@
+# aws amplifygen3 db lint --env production  (2026-12-25)
+[
+    {
+        "schema": "public",
+        "object": "diary_rls_off",
+        "line": "",
+        "level": "error",
+        "lint": "rls_disabled_in_public",
+        "message": "row level security is disabled and authenticated can access the table, so every row is readable/writable through the Data API; run ALTER TABLE public.diary_rls_off ENABLE ROW LEVEL SECURITY"
+    },
+    {
+        "schema": "public",
+        "object": "diary_start",
+        "line": "",
+        "level": "warning",
+        "lint": "rls_enabled_no_policy",
+        "message": "row level security is enabled with no policy, so authenticated can reach the table but see no rows and cannot write any; add a policy with CREATE POLICY ... ON public.diary_start"
+    }
+]

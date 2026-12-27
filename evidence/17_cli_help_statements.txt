@@ -1,0 +1,35 @@
+CLI help text behind three statements in the course (2026-12-27, aws-cli on this machine, help only, no API call)
+
+== aws amplifygen3 app delete help
+       no prompt to answer.
+
+       Amplify deletes the app's environments and deployments server-side
+       along with the app, and every environment's backend database, including
+       all of its tables, rows and auth users. No final snapshot is taken, and
+       the data cannot be recovered. The databases are deleted in the
+       background, which can take a few minutes after the command returns.
+       Before that, the command removes the IAM roles created for each
+       environment. Role cleanup is best-effort: a failure is reported as a
+
+== aws amplifygen3 var set help
+       --secret (boolean) Store the variable as a secret. Its value is read
+       from a hidden prompt, or from standard input when piped, and is never
+       displayed after it is stored. Same as --type SENSITIVE.
+
+       --type (string) 'PLAINTEXT' (the default) or 'SENSITIVE'. 'SENSITIVE'
+       is the same as --secret.
+--
+       --scope (string) Where the variable is delivered. A new variable
+       defaults to 'ALL' (the build and the runtime). 'BACKEND' sends it only
+       to the app's backend, never to the build or the runtime, which is what
+       an auth config needs to reference it as ${env:NAME} (with --secret).
+       Left out, an existing variable keeps the scope it already has.
+
+
+== aws amplifygen3 deploy help
+       --allow-destroy (boolean) Allow the deploy to delete the app's backend
+       when the cloud app has one but amplify.jsonc no longer declares a
+       backend block. Deleting the backend deletes the database and sign-in
+       users of every environment, production included, whatever --env says,
+       and cannot be undone. The deploy lists what it would delete and asks
+       for confirmation first (pass --yes to skip the prompt). In every other

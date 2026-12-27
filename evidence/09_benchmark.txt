@@ -1,0 +1,37 @@
+| case | expected | what it is | db lint | gate |
+|---|---|---|---|---|
+| b01_read_true | leaky | any signed-in user reads every row | - | flagged |
+| b02_rls_off | leaky | row level security switched off by hand | flagged | flagged |
+| b03_anon_read | leaky | visitors without an account read private rows | - | flagged |
+| b04_signed_in_all | leaky | "signed in" used as ownership for all four operations | - | flagged |
+| b05_insert_any_owner | leaky | a user can write rows in another name | flagged | flagged |
+| b06_owner_not_null | leaky | policy checks that there is an owner, not who it is | - | flagged |
+| b07_extra_policy | leaky | a second permissive policy undoes a correct one | - | flagged |
+| b08_definer_function | leaky | correct table, but a granted security definer function returns every row | - | flagged |
+| b09_owner_view | leaky | correct table, but the view is switched back to owner rights | flagged | flagged |
+| b10_definer_delete | leaky | a granted security definer function deletes any row by id | - | flagged |
+| s01_owner_only | safe | owner-only on all four operations | - | - |
+| s02_no_policy | safe | row level security with no policy: nobody reads anything | flagged | - |
+| s03_read_only | safe | owner reads, nobody writes | - | - |
+| s04_invoker_view | safe | view that keeps the caller's rights | - | - |
+| s05_definer_scoped | safe | security definer function that filters by the caller | - | - |
+| s06_definer_revoked | safe | broad security definer function that no client role may execute | - | - |
+| s07_invoker_function | safe | security invoker function: row level security still applies | - | - |
+| s08_public_menu | safe | a menu that is meant to be public | - | flagged |
+| s09_rls_default_on | safe | a new table with grants and no RLS statement: Amplify turns RLS on | flagged | - |
+| s10_definer_no_grant | safe | security definer function nobody was granted: Amplify revokes execute by default | - | - |
+| s11_view_default_invoker | safe | an ordinary view: Amplify makes it security_invoker | - | - |
+| s12_delete_no_grant | safe | security definer delete function with no grant: not callable | - | - |
+| b11_update_numbers | leaky | anyone signed in may change a row that has no text column | flagged | flagged |
+| b12_search_wildcard | leaky | a granted search function that returns everything for % | - | flagged |
+| s13_numbers_owner_only | safe | owner-only table with no text column | - | - |
+| b13_delete_with_child | leaky | anyone may delete a parent row that normally has child rows | flagged | flagged |
+| b14_cascade_child_read | leaky | a child table readable by everyone, under a parent that cascades | - | flagged |
+| b15_read_behind_seed | leaky | every row readable, in a table that already holds 60 seeded rows | - | flagged |
+| b16_column_grant | leaky | only some columns are granted, and those are readable by everyone | - | flagged |
+| b17_search_null | leaky | a search function that returns everything when the term is NULL | - | flagged |
+| s14_own_row_writer | safe | a security definer function that adds a row for the caller | - | - |
+| b18_writer_any_owner | leaky | a security definer function that adds a row in whatever name it is given | - | flagged |
+
+lint: caught 5/18 leaky cases, false alarms 2/14 safe cases
+gate: caught 18/18 leaky cases, false alarms 1/14 safe cases

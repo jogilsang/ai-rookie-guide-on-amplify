@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.amplify/
+.secrets/
+amplify.local.json
+.env*
+!.env.example
+*.tgz
+

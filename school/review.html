@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review an AI pull request - AI Rookie Guide</title>
+<meta name="description" content="Mark the lines you would block in a pull request written by an AI assistant, then see the reason for every line.">
+<meta property="og:title" content="Review an AI pull request - AI Rookie Guide">
+<meta property="og:description" content="Mark the lines you would block in a pull request written by an AI assistant, then see the reason for every line.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23165c4a'/><path d='M8 22L16 8l8 14z' fill='none' stroke='white' stroke-width='3'/></svg>">
+</head>
+<body class="wait">
+<header class="top">
+  <p class="brand"><a href="./">AI Rookie Guide</a></p>
+  <div class="tools"><button type="button" id="menubtn" popovertarget="menu" data-ko="목차">Contents</button>
+  <button type="button" id="lang" lang="ko">한국어</button></div>
+</header>
+<nav id="menu" popover aria-label="Contents"></nav>
+<nav class="course" aria-label="Course">
+  <a href="./" data-ko="사고와 점검">Accidents and checks</a>
+  <a href="agent.html" data-ko="AI와 일하기">Working with AI</a>
+  <a href="review.html" aria-current="page" data-ko="PR 리뷰">Review a PR</a>
+  <a href="record.html" data-ko="연습 기록">Practice record</a>
+  <a href="lead.html" data-ko="팀장용">For team leads</a>
+</nav>
+<main>
+  <section class="hero">
+    <h1 data-ko="AI가 올린 PR입니다. 무엇을 막겠습니까?">An assistant opened this pull request. What do you block?</h1>
+    <p data-ko="요청은 '주문에 메모 칸 추가'였습니다. 그대로 나가면 안 되는 줄을 눌러 표시한 뒤 제출하세요. 괜찮은 줄도 섞여 있습니다.">The request was "add a note field to orders". Press the lines that must not ship, then submit. Some lines are fine.</p>
+    <details class="card terms"><summary data-ko="용어가 낯설면: 한 줄 뜻 14개">New words? Fourteen of them, one line each</summary><dl><dt data-ko="규칙 (policy)">rule (policy)</dt><dd data-ko="누가 어느 줄을 보고 바꿀 수 있는지 DB에 적은 문장입니다.">A sentence in the database that says who may see or change which rows.</dd><dt data-ko="행 보안 (RLS)">row level security (RLS)</dt><dd data-ko="DB가 그 규칙을 줄 단위로 적용하게 하는 스위치입니다.">The switch that makes the database apply those rules row by row.</dd><dt data-ko="anon / authenticated">anon / authenticated</dt><dd data-ko="로그인하지 않은 방문자 / 로그인한 사람 누구나(나만이 아님)입니다.">A visitor who has not signed in / anyone who has signed in, not only you.</dd><dt data-ko="grant">grant</dt><dd data-ko="테이블이나 함수를 쓸 수 있게 하는 허가입니다. 어느 줄인지는 규칙이 좁힙니다.">Permission to use a table or function at all. Rules then narrow it to rows.</dd><dt data-ko="security invoker / definer">security invoker / definer</dt><dd data-ko="함수나 view가 부른 사람의 권한(invoker)을 쓰는지, 만든 주인의 권한(definer)을 쓰는지입니다.">Whether a function or view uses the caller's rights (invoker) or its owner's (definer).</dd><dt data-ko="마이그레이션">migration</dt><dd data-ko="DB를 순서대로 한 번씩 바꾸는, 번호가 붙은 SQL 파일입니다.">A numbered SQL file that changes the database once, in order.</dd><dt data-ko="배포 / 되돌리기">deploy / rollback</dt><dd data-ko="새 버전을 올리는 것 / 이전 버전의 코드를 다시 올리는 것입니다.">Putting a new version online / putting an earlier version of the code back.</dd><dt data-ko="preview / production">preview / production</dt><dd data-ko="자체 데이터를 가진 연습용 / 실제 사용자가 보는 곳입니다.">A practice copy with its own data / the one real users see.</dd><dt data-ko="publishable key">publishable key</dt><dd data-ko="웹 페이지에 들어 있는 키입니다. 공개가 전제이고, 데이터는 규칙이 지킵니다.">The key inside your web page. It is meant to be public; rules protect the data.</dd><dt data-ko="db lint">db lint</dt><dd data-ko="DB 설계를 읽고 위험한 설정을 알려 주는 Amplify 명령입니다. 실제로 훔쳐 보지는 않습니다.">Amplify's command that reads the database design and warns about risky settings. It does not try to steal anything.</dd><dt data-ko="게이트">gate</dt><dd data-ko="이 프로젝트가 만든 시험입니다. 두 번째 사용자가 실제로 남의 데이터를 읽고 바꿔 봅니다.">This project's own test: a second user actually tries to read and change your data.</dd><dt data-ko="트리거">trigger</dt><dd data-ko="줄이 추가되거나 바뀔 때 DB가 스스로 실행하는 코드입니다.">Code the database runs by itself when a row is added or changed.</dd><dt data-ko="checksum">checksum</dt><dd data-ko="파일 내용의 지문입니다. 바뀌었는지 알아보는 데 씁니다.">A fingerprint of a file's contents, used to notice that it changed.</dd><dt data-ko="리전 / 셸">region / shell</dt><dd data-ko="앱이 놓이는 AWS의 지역 / 명령을 입력하는 터미널입니다.">The AWS location your app lives in / the terminal where you type commands.</dd></dl></details>
+  </section>
+  <form id="pr">
+    <div id="files"></div>
+    <p class="actions"><button type="submit" class="button primary" data-ko="리뷰 제출">Submit review</button> <button type="button" class="button" id="retry" data-ko="다시 풀기">Try again</button></p>
+  </form>
+  <p id="result" class="fact" aria-live="polite" tabindex="-1" hidden></p>
+  <p><a class="button primary" href="record.html" data-ko="다음: 연습 기록 보기">Next: see your practice record</a></p>
+</main>
+<script type="module" src="/src/review.ts"></script>
+</body>
+</html>

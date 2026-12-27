@@ -1,0 +1,2 @@
+applied: 20261225000100_mission3_schema_change.sql 20261225000200_mission3_real_expand.sql 20261225000900_probe.sql 
+PASS: both clients wrote, the columns stayed equal, then the old column was dropped.

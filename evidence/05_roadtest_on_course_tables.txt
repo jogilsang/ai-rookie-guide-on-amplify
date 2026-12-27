@@ -1,0 +1,8 @@
+UNKNOWN  diary_start  no rows are visible, so private and broken look the same: pass --sample
+LEAK     diary_using_true  user B can read rows owned by someone else
+LEAK     diary_rls_off  user B can read rows owned by someone else
+PUBLIC   diary_public  a visitor without an account can read rows
+UNKNOWN  diary_owner  no rows are visible, so private and broken look the same: pass --sample
+
+Test users to delete: roadtest-x@example.com roadtest-x@example.com
+  aws amplifygen3 backend user delete --env preview --email <email> --yes

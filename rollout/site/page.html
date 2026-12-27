@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bakery checkout v__VERSION__</title>
+<style>body{margin:0;padding:16px;font:16px/1.5 system-ui,sans-serif;background:#fdf8f0;color:#2b1d14}h1{font-size:20px;margin:0 0 12px}button{font:inherit;font-weight:700;padding:10px 16px;border:2px solid #2b1d14;border-radius:8px;background:#fff}p{margin:12px 0 0}.bad{color:#97301f;font-weight:700}</style>
+<h1>Bakery checkout <small>version __VERSION__</small></h1><p>Rye loaf, 1</p><p><button id="pay">Pay</button></p><p id="out" role="status"></p>
+<script>document.getElementById('pay').onclick=()=>{const o=document.getElementById('out');__PAY__
+// tells the course page which button was tried, nothing else
+parent.postMessage({roadTestPay:__VERSION__},'https://ai-rookie-guide.amplify.app')};</script></html>

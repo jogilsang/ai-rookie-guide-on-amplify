@@ -1,0 +1,4 @@
+{
+  "name": "ai-rookie-guide-rollout",
+  "deploy": { "install": "true", "build": "true", "output_directory": "dist" }
+}

@@ -1,0 +1,14 @@
+# A developer's own local stack stays up and keeps its row while the gate runs beside it. 2026-12-25
+== before
+port 3001 [ { owner_id: 'me', body: 'keep this row' } ]
+== gate run in the same app folder
+table    notes   read=LEAK  forge=LEAK  update=LEAK  delete=LEAK
+           replay as user B: GET /rest/notes?select=*
+           replay as user B: GET /rest/notes?select=*&id=eq.<id>
+           replay as user B: POST /rest/notes {"owner_id":"<user A>", ...}
+           replay as user B: PATCH /rest/notes?id=eq.<id> {"body":"..."}
+           replay as user B: DELETE /rest/notes?id=eq.<id>
+FAIL: 1 object(s) let someone else in.
+== after
+port 3001 [ { owner_id: 'me', body: 'keep this row' } ]
+amplify_road-test-gate-40897e

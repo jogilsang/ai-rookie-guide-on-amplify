@@ -1,0 +1,30 @@
+{
+  "name": "road-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite school --mode production",
+    "build": "tsc --noEmit && vite build school",
+    "test": "vitest run",
+    "roadtest": "node tools/roadtest.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "pg": "^8.23.1"
+  },
+  "bin": {
+    "road-test-gate": "tools/gate.mjs"
+  },
+  "files": [
+    "tools",
+    "LICENSE",
+    "README.md"
+  ]
+}

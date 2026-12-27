@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice record - AI Rookie Guide</title>
+<meta name="description" content="What you have practised in this browser, a printable record and one rules file for your team and its coding agents.">
+<meta property="og:title" content="Practice record - AI Rookie Guide">
+<meta property="og:description" content="What you have practised in this browser, a printable record and one rules file for your team and its coding agents.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23165c4a'/><path d='M8 22L16 8l8 14z' fill='none' stroke='white' stroke-width='3'/></svg>">
+</head>
+<body class="wait">
+<header class="top">
+  <p class="brand"><a href="./">AI Rookie Guide</a></p>
+  <div class="tools"><button type="button" id="menubtn" popovertarget="menu" data-ko="목차">Contents</button>
+  <button type="button" id="lang" lang="ko">한국어</button></div>
+</header>
+<nav id="menu" popover aria-label="Contents"></nav>
+<nav class="course" aria-label="Course">
+  <a href="./" data-ko="사고와 점검">Accidents and checks</a>
+  <a href="agent.html" data-ko="AI와 일하기">Working with AI</a>
+  <a href="review.html" data-ko="PR 리뷰">Review a PR</a>
+  <a href="record.html" aria-current="page" data-ko="연습 기록">Practice record</a>
+  <a href="lead.html" data-ko="팀장용">For team leads</a>
+</nav>
+<main>
+  <section class="hero">
+    <h1 data-ko="연습 기록">Practice record</h1>
+    <p data-ko="이 브라우저에 남은 기록입니다. 서버로 보내지 않습니다. 자격증이나 인증이 아니라 연습했다는 메모입니다.">Read from this browser. Nothing is sent to a server. It is a note of practice, not a certification.</p>
+  </section>
+  <section class="mission" id="sheet">
+    <p><label for="name" data-ko="이름 (인쇄용, 저장하지 않음)">Name (for printing, not saved)</label> <input id="name" autocomplete="off"></p>
+    <table class="bench" id="parts"></table>
+    <p id="status" class="fact" aria-live="polite"></p>
+    <p class="actions"><button type="button" class="button primary" id="print" data-ko="인쇄 또는 PDF 저장">Print or save as PDF</button> <button type="button" class="button" id="wipe" data-ko="기록 지우기">Clear my record</button></p>
+  </section>
+  <section class="mission" id="rules">
+    <h2 data-ko="팀 규칙 파일">One rules file for the team</h2>
+    <p data-ko="사람과 코딩 에이전트가 같은 규칙을 보게 합니다. 저장소에 AGENTS.md 같은 이름으로 넣고, 팀에 맞게 고쳐 쓰세요.">Give people and coding agents the same rules. Put it in your repository as AGENTS.md or your tool's rules file, and edit it to fit your team.</p>
+    <pre id="rulestext"></pre>
+    <p class="actions"><button type="button" class="button primary" id="download" data-ko="내려받기">Download</button></p>
+  </section>
+</main>
+<script type="module" src="/src/record.ts"></script>
+</body>
+</html>
