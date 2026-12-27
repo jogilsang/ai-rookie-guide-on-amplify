@@ -12,3 +12,4 @@
 | `accident-4.png` | Accident 4 in two pictures: what goes wrong, and after the fix. |
 | `accident-5.png` | Accident 5 in two pictures: what goes wrong, and after the fix. |
 | `06_held_back.png` | The public address serves version 1; broken version 2 waits at its own URL. |
+| `07_review.png` | A pull request reviewed line by line: the three blocked statements are marked, with the reason for each. |
